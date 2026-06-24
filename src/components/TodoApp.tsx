@@ -1,8 +1,16 @@
 import {useState} from 'react';
 import '../styles/global.css'
 
-export default function Counter(){
-    const [todos,SetTodos] = useState<string[]>([]);
+type Todo = {
+    title: string;
+}
+
+type props ={
+    Todos: Todo[];
+}
+
+export default function Counter({Todos} : props){
+    const [todos,SetTodos] = useState<string[]>(Todos.map((Todo) => Todo.title));
     const [inputValue, setInputValue] = useState<string>('');
 
     const addTodo = () => {
@@ -32,7 +40,8 @@ export default function Counter(){
                 alignItems: 'space-between', 
                 justifyContent: 'center'
                 }}>
-            <div  style={{ 
+            <div  
+            style={{ 
                 display:'flex' , 
                 padding: '5px',
                 marginTop: '24px', 
@@ -84,7 +93,7 @@ export default function Counter(){
                             {todo}
                             </li>
                             <span style={{marginRight: '10px'}}>
-                                <button onClick={() => 
+                                {/* <button onClick={() => 
                                 SetTodos(todos.filter((t) => t !== todo))} 
                                 style={{
                                     padding: '5px', 
@@ -92,7 +101,7 @@ export default function Counter(){
                                     borderRadius: '5px', 
                                     border: '1px solid #ccc'}}>
                                         Edit
-                            </button>
+                            </button> */}
                             <button onClick={() => 
                                 SetTodos(todos.filter((t) => t !== todo))} 
                                 style={{
